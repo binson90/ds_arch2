@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국형 관광 데이터스페이스 기술 아키텍처</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 추가적인 커스텀 스타일이 필요한 경우 여기에 작성 (대부분 Tailwind로 처리됨) */
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
+
+    <header class="max-w-6xl mx-auto mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-1 rounded text-xs font-semibold border bg-blue-50 text-blue-700 border-blue-200">K-Data Space</span>
+                    <span class="px-2 py-1 rounded text-xs font-semibold border bg-purple-50 text-purple-700 border-purple-200">관광분야 특화</span>
+                </div>
+                <h1 class="text-3xl font-extrabold text-slate-900">한국형 관광 데이터스페이스 기술 아키텍처</h1>
+                <p class="text-slate-600 mt-1">데이터 주권이 보장된 분산형 공유 체계 및 관광-소비 벨류체인 구축 모델</p>
+            </div>
+            <div class="flex bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
+                <button id="btn-overall" class="px-4 py-2 rounded-md text-sm font-medium transition-all bg-blue-600 text-white shadow-sm">
+                    전체 아키텍처
+                </button>
+                <button id="btn-roles" class="px-4 py-2 rounded-md text-sm font-medium transition-all text-slate-600 hover:bg-slate-100">
+                    기관별 시스템 구성
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+        <!-- 탭 1: 전체 아키텍처 -->
+        <div id="tab-overall" class="space-y-6">
+            
+            <!-- Top Layer: Governance & Trust -->
+            <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-xl shadow-sm p-6 border-none">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="shield-check" class="text-blue-400 w-6 h-6"></i>
+                    <h2 class="text-xl font-bold">거버넌스 및 신뢰 계층 (Trust Framework)</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Trust Items -->
+                    <div class="bg-white/10 p-3 rounded-lg border border-white/10">
+                        <i data-lucide="lock" class="w-5 h-5 mb-2 text-blue-300"></i>
+                        <div class="font-bold text-sm">인증기관 (DAPS)</div>
+                        <div class="text-xs text-slate-300">참여기관 신원 인증 및 토큰 발급</div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-lg border border-white/10">
+                        <i data-lucide="search" class="w-5 h-5 mb-2 text-blue-300"></i>
+                        <div class="font-bold text-sm">브로커 (Broker)</div>
+                        <div class="text-xs text-slate-300">메타데이터 등록 및 검색 서비스</div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-lg border border-white/10">
+                        <i data-lucide="activity" class="w-5 h-5 mb-2 text-blue-300"></i>
+                        <div class="font-bold text-sm">거래로그 (Clearing)</div>
+                        <div class="text-xs text-slate-300">데이터 거래 내역 위변조 방지 기록</div>
+                    </div>
+                    <div class="bg-white/10 p-3 rounded-lg border border-white/10">
+                        <i data-lucide="settings" class="w-5 h-5 mb-2 text-blue-300"></i>
+                        <div class="font-bold text-sm">컴플라이언스</div>
+                        <div class="text-xs text-slate-300">데이터 주권 및 사용 정책 관리</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Layer: The Data Space Core -->
+            <div class="relative">
+                <div class="absolute inset-0 flex items-center justify-center -z-10">
+                    <div class="w-full border-t-2 border-dashed border-slate-300"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Data Provider Section -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 px-2">
+                            <i data-lucide="database" class="text-blue-600 w-5 h-5"></i>
+                            <span class="font-bold text-slate-700">데이터 제공기관</span>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 border-l-4 border-l-blue-500">
+                            <div class="bg-blue-50 p-4 rounded-lg mb-4 text-center">
+                                <div class="font-bold text-blue-800 mb-1">Data Connector</div>
+                                <div class="text-[10px] text-blue-600 font-mono">EDC / IDS-G Protocol</div>
+                            </div>
+                            <ul class="text-xs space-y-2 text-slate-600">
+                                <li class="flex items-center gap-2">
+                                    <div class="w-1 h-1 bg-blue-400 rounded-full"></div>
+                                    내부 데이터 소스 연계
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <div class="w-1 h-1 bg-blue-400 rounded-full"></div>
+                                    사용 정책(ODRL) 정의
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <div class="w-1 h-1 bg-blue-400 rounded-full"></div>
+                                    데이터 주권 보장 계약 수행
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Central Marketplace/Lab -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 px-2 justify-center">
+                            <i data-lucide="shopping-cart" class="text-purple-600 w-5 h-5"></i>
+                            <span class="font-bold text-slate-700">공통 활용 플랫폼</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl shadow-sm border border-slate-200 p-6 border-t-4 border-t-purple-500">
+                            <div class="space-y-3">
+                                <div class="p-3 bg-white rounded border border-purple-100 flex items-center justify-between">
+                                    <span class="text-xs font-bold">마켓플레이스</span>
+                                    <span class="px-2 py-1 rounded text-[10px] font-semibold border bg-purple-50 text-purple-700 border-purple-200">App Store</span>
+                                </div>
+                                <div class="p-3 bg-white rounded border border-purple-100 flex items-center justify-between">
+                                    <span class="text-xs font-bold">AI 워크스페이스</span>
+                                    <span class="px-2 py-1 rounded text-[10px] font-semibold border bg-purple-50 text-purple-700 border-purple-200">MLOps</span>
+                                </div>
+                                <div class="p-3 bg-white rounded border border-purple-100 flex items-center justify-between">
+                                    <span class="text-xs font-bold">정산/과금 서비스</span>
+                                    <span class="px-2 py-1 rounded text-[10px] font-semibold border bg-purple-50 text-purple-700 border-purple-200">Billing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Consumer Section -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2 px-2 justify-end text-right">
+                            <span class="font-bold text-slate-700">데이터 이용기관</span>
+                            <i data-lucide="users" class="text-green-600 w-5 h-5"></i>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 border-r-4 border-r-green-500">
+                            <div class="bg-green-50 p-4 rounded-lg mb-4 text-center">
+                                <div class="font-bold text-green-800 mb-1">Data Connector</div>
+                                <div class="text-[10px] text-green-600 font-mono">Consumer Protocol</div>
+                            </div>
+                            <ul class="text-xs space-y-2 text-slate-600 text-right flex flex-col items-end">
+                                <li class="flex items-center gap-2">
+                                    데이터 카탈로그 탐색
+                                    <div class="w-1 h-1 bg-green-400 rounded-full"></div>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    이용 권한 요청 및 계약
+                                    <div class="w-1 h-1 bg-green-400 rounded-full"></div>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    샌드박스 내 분석 수행
+                                    <div class="w-1 h-1 bg-green-400 rounded-full"></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Layer: Use Case Flow -->
+            <div class="bg-blue-50 rounded-xl shadow-sm border border-blue-100 p-6">
+                <div class="text-center mb-6">
+                    <h3 class="font-bold text-blue-900">관광 특화 데이터 벨류체인 실증 흐름</h3>
+                    <p class="text-xs text-blue-700">데이터 스페이스를 통한 '지역 밀착형' 가치 창출 모델</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-around gap-4">
+                    <div class="flex-1 text-center p-4 bg-white rounded-lg shadow-sm w-full">
+                        <div class="text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Anchor</div>
+                        <div class="text-sm font-bold text-slate-800">강원랜드</div>
+                        <div class="text-[10px] text-slate-500 mt-1">방문객 동선/체류 데이터</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="hidden md:block text-slate-400 w-6 h-6"></i>
+                    <div class="flex-1 text-center p-4 bg-white rounded-lg shadow-sm w-full border-2 border-blue-500">
+                        <div class="text-[10px] font-bold text-blue-500 mb-1 uppercase tracking-widest">Data Space</div>
+                        <div class="text-sm font-bold text-slate-800">관광 데이터 스페이스</div>
+                        <div class="text-[10px] text-slate-500 mt-1">데이터 결합 및 분석</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="hidden md:block text-slate-400 w-6 h-6"></i>
+                    <div class="flex-1 text-center p-4 bg-white rounded-lg shadow-sm w-full">
+                        <div class="text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-widest">Outcome</div>
+                        <div class="text-sm font-bold text-slate-800">소상공인/로컬</div>
+                        <div class="text-[10px] text-slate-500 mt-1">SKU 기반 POS 매출 증대</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 2: 기관별 시스템 구성 (초기엔 숨김) -->
+        <div id="tab-roles" class="hidden grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- 운영기관 구성 -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 font-bold text-slate-800">
+                    <i data-lucide="settings" class="text-slate-600 w-5 h-5"></i>
+                    <span>운영기관 구축 영역</span>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 h-full">
+                    <div class="space-y-6">
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-slate-200">
+                            <h4 class="text-sm font-bold mb-2">거버넌스 포털</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">회원 가입 승인, 기관별 권한 할당, 데이터 스페이스 컴플라이언스 준수 여부 모니터링 대시보드</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-slate-200">
+                            <h4 class="text-sm font-bold mb-2">공통 카탈로그/브로커</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">모든 참여기관이 등록한 데이터 메타데이터를 통합 관리하고 이용기관이 검색할 수 있는 중앙 허브</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-slate-200">
+                            <h4 class="text-sm font-bold mb-2">신뢰 서비스 (IDS DAPS)</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Connector 간 데이터 전송 시 상호 신뢰를 확인하는 인증 토큰 시스템 구축</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 제공기관 구성 -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 font-bold text-blue-800">
+                    <i data-lucide="database" class="text-blue-600 w-5 h-5"></i>
+                    <span>데이터 제공기관 구축 영역</span>
+                </div>
+                <div class="bg-blue-50/30 rounded-xl shadow-sm border border-blue-200 p-6 h-full">
+                    <div class="space-y-6">
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300">
+                            <h4 class="text-sm font-bold mb-2">Source Connector</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">내부 DB를 데이터스페이스 표준 프로토콜로 변환하여 외부로 안전하게 노출하는 게이트웨이</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300">
+                            <h4 class="text-sm font-bold mb-2">정책 설정 도구</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">데이터 제공 시 "3개월 후 삭제", "A기관만 접근 가능" 등 사용 조건을 설정하는 정책 생성기</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-blue-300">
+                            <h4 class="text-sm font-bold mb-2">Usage Monitoring</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">자사 데이터가 누구에게 전송되었고 어떻게 활용되고 있는지 확인하는 관리 로그</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 이용기관 구성 -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 font-bold text-green-800">
+                    <i data-lucide="cpu" class="text-green-600 w-5 h-5"></i>
+                    <span>데이터 이용기관 구축 영역</span>
+                </div>
+                <div class="bg-green-50/30 rounded-xl shadow-sm border border-green-200 p-6 h-full">
+                    <div class="space-y-6">
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-green-300">
+                            <h4 class="text-sm font-bold mb-2">Target Connector</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">제공기관의 데이터를 수신하고, 계약 조건을 로컬 환경에서 강제 실행(Enforcement)하는 구성 요소</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-green-300">
+                            <h4 class="text-sm font-bold mb-2">데이터 분석 샌드박스</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">수신된 원본 데이터를 직접 반출하지 않고 격리된 환경에서 분석하여 모델 결과값만 추출하는 공간</p>
+                        </div>
+                        <div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-green-300">
+                            <h4 class="text-sm font-bold mb-2">Application Interface</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">분석된 결과(관광 코스 추천, 물류 예측 등)를 실제 서비스로 시각화하거나 API로 배포하는 영역</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Info -->
+        <div class="mt-8 flex items-center justify-between p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-slate-800">기술 표준 준수</p>
+                    <p class="text-xs text-slate-500">IDSA Reference Model 3.0 & 한국형 데이터스페이스 참조모델(K-DS RM) 기반</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-[10px] text-slate-400 font-mono uppercase">Architecture Version 1.0</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lucide 아이콘 초기화
+            lucide.createIcons();
+
+            // 탭 UI 전환 로직 (Vanilla JavaScript)
+            const btnOverall = document.getElementById('btn-overall');
+            const btnRoles = document.getElementById('btn-roles');
+            const tabOverall = document.getElementById('tab-overall');
+            const tabRoles = document.getElementById('tab-roles');
+
+            const activeBtnClass = "px-4 py-2 rounded-md text-sm font-medium transition-all bg-blue-600 text-white shadow-sm";
+            const inactiveBtnClass = "px-4 py-2 rounded-md text-sm font-medium transition-all text-slate-600 hover:bg-slate-100";
+
+            function switchTab(tabId) {
+                if (tabId === 'overall') {
+                    // 콘텐츠 표시/숨김
+                    tabOverall.classList.remove('hidden');
+                    tabRoles.classList.add('hidden');
+                    
+                    // 버튼 스타일 업데이트
+                    btnOverall.className = activeBtnClass;
+                    btnRoles.className = inactiveBtnClass;
+                } else {
+                    // 콘텐츠 표시/숨김
+                    tabOverall.classList.add('hidden');
+                    tabRoles.classList.remove('hidden');
+                    // grid 레이아웃 복원
+                    tabRoles.classList.add('grid');
+                    
+                    // 버튼 스타일 업데이트
+                    btnRoles.className = activeBtnClass;
+                    btnOverall.className = inactiveBtnClass;
+                }
+            }
+
+            // 이벤트 리스너 등록
+            btnOverall.addEventListener('click', () => switchTab('overall'));
+            btnRoles.addEventListener('click', () => switchTab('roles'));
+        });
+    </script>
+</body>
+</html>
